@@ -6,8 +6,8 @@ header { background: var(--main); color: #fff; padding: 28px 20px; text-align: c
 header h1 { margin: 0 0 6px; }
 header p { margin: 0; }
 main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
-.top-area { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
-.box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.order-area { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
 
 input, select { padding: 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 #cust-name, #cust-phone { width: 100%; margin-bottom: 10px; }
@@ -28,6 +28,6 @@ th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--line
 #steps .done { background: #ffe5bf; }
 #steps .current { background: var(--main); color: #fff; font-weight: bold; }
 @media (max-width: 720px) {
-  .top-area { grid-template-columns: 1fr; }
+  .order-area { grid-template-columns: 1fr; }
   #steps { grid-template-columns: 1fr 1fr; }
 }
