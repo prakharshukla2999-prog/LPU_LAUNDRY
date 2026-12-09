@@ -3,93 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local Dry Cleaner and Laundry Order Tracking System</title>
-  
+  <title>Lovely Laundry</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="top">
+  <header>
     <h1>Lovely laundry</h1>
     <p>Build your order, get a claim token, and track it until pickup.</p>
   </header>
 
   <main>
-    
     <section class="order-area">
-
       <form id="order-form" class="panel">
         <h2>New order</h2>
-
-        <div class="row">
-          <label>Customer name
-            <input type="text" id="cust-name" placeholder="e.g. shruti mishra">
-          </label>
-          <label>Phone number
-            <input type="tel" id="cust-phone" placeholder="10-digit number">
-          </label>
-        </div>
+        <label>Customer name <input type="text" id="cust-name" placeholder="e.g. Meera Sharma"></label>
+        <label>Phone number <input type="tel" id="cust-phone" placeholder="10-digit number"></label>
 
         <h3>Garments</h3>
-        
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Garment</th><th>Washing type</th><th>Qty</th><th>Amount</th></tr>
-            </thead>
-            <tbody id="garment-rows"></tbody>
-          </table>
-        </div>
+        <table>
+          <thead><tr><th>Garment</th><th>Washing type</th><th>Qty</th><th>Amount</th></tr></thead>
+          <tbody id="garment-rows"></tbody>
+        </table>
 
-        <label class="check">
-          <input type="checkbox" id="express">
-          Express 24-hour service (adds 25% surcharge)
-        </label>
-
-        <button type="submit" class="btn">Create order</button>
-        <p id="form-error" class="error" role="alert"></p>
+        <label><input type="checkbox" id="express"> Express 24-hour service (adds 25% surcharge)</label>
+        <button class="btn">Create order</button>
+        <p id="form-error" class="error"></p>
       </form>
 
-      <aside class="panel bill">
+      <aside class="panel">
         <h2>Your bill</h2>
         <dl>
-          <dt>Subtotal</dt>       <dd id="bill-subtotal">₹0.00</dd>
-          <dt>Express surcharge</dt><dd id="bill-surcharge">₹0.00</dd>
+          <dt>Subtotal</dt>                <dd id="bill-subtotal">₹0.00</dd>
+          <dt>Express surcharge</dt>       <dd id="bill-surcharge">₹0.00</dd>
           <dt class="total">Final invoice</dt><dd id="bill-total" class="total">₹0.00</dd>
         </dl>
-        <p class="hint">The bill updates instantly as you change items.</p>
       </aside>
     </section>
 
-    
-    <section id="ticket-area" class="ticket-area" hidden>
+    <section id="ticket-area" hidden>
       <div class="ticket">
         <p>Order claim token</p>
-        <strong id="ticket-token">00000</strong>
+        <strong id="ticket-token"></strong>
         <p id="ticket-info"></p>
         <p>Keep this token. You need it to track and collect your order.</p>
       </div>
     </section>
 
-    
-    <section class="panel track">
+    <section class="panel">
       <h2>Track an order</h2>
-      <div class="track-bar">
-        <input type="text" id="track-input" inputmode="numeric" maxlength="5" placeholder="Enter 5-digit token">
-        <button type="button" id="track-btn" class="btn">Check status</button>
-      </div>
-      <p id="track-message" class="hint"></p>
+      <input type="text" id="track-input" maxlength="5" placeholder="Enter 5-digit token">
+      <button type="button" id="track-btn" class="btn">Check status</button>
+      <p id="track-message"></p>
 
       <div id="track-result" hidden>
         <p id="track-summary"></p>
-        <ol id="steps" class="steps"></ol>
-        
-        <button type="button" id="advance-btn" class="btn small">Move to next stage (shop demo)</button>
+        <ol id="steps"></ol>
+        <button type="button" id="advance-btn" class="btn">Move to next stage (shop demo)</button>
       </div>
     </section>
   </main>
 
-  
   <script src="script.js"></script>
 </body>
 </html>
